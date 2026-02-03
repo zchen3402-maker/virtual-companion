@@ -18,21 +18,21 @@ const StyleAssistant: React.FC = () => {
       id: 1,
       name: '低保真复古风',
       description: '低饱和度 + 胶片颗粒感',
-      image: 'https://images.unsplash.com/photo-1494790108755-2616c9c0b8d3?w=150&h=150&fit=crop',
+      image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=150&h=150&fit=crop&auto=format',
       trending: true
     },
     {
       id: 2,
       name: '日系杂志风',
       description: '高曝光 + 青色调',
-      image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&h=150&fit=crop',
+      image: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=150&h=150&fit=crop&auto=format',
       trending: true
     },
     {
       id: 3,
       name: '韩系清透风',
       description: '自然美颜 + 暖色调',
-      image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop',
+      image: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=150&h=150&fit=crop&auto=format',
       trending: false
     }
   ];
@@ -137,11 +137,21 @@ const StyleAssistant: React.FC = () => {
             <div className="space-y-3">
               {trendingStyles.map((style) => (
                 <div key={style.id} className="card p-4 flex items-center space-x-4">
-                  <img
-                    src={style.image}
-                    alt={style.name}
-                    className="w-16 h-16 rounded-xl object-cover"
-                  />
+                  <div className="relative w-16 h-16 rounded-xl overflow-hidden bg-gray-100 flex-shrink-0">
+                    <img
+                      src={style.image}
+                      alt={style.name}
+                      className="w-full h-full object-cover transition-transform hover:scale-110"
+                      onError={(e) => {
+                        const target = e.target as HTMLImageElement;
+                        target.style.display = 'none';
+                        const parent = target.parentElement;
+                        if (parent) {
+                          parent.innerHTML = `<div class="w-full h-full bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center text-gray-500 text-xs">${style.name.slice(0, 2)}</div>`;
+                        }
+                      }}
+                    />
+                  </div>
                   <div className="flex-1">
                     <div className="flex items-center space-x-2 mb-1">
                       <h4 className="font-medium text-gray-800">{style.name}</h4>
