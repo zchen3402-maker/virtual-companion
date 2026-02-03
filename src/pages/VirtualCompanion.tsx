@@ -6,10 +6,10 @@ const VirtualCompanion: React.FC = () => {
   const [companionMood, setCompanionMood] = useState(85);
 
   const avatarStyles = [
-    { id: 'anime', name: '二次元', icon: '🎭', preview: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=100&h=100&fit=crop' },
-    { id: 'cartoon', name: 'Q版卡通', icon: '🎨', preview: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop' },
-    { id: 'cyberpunk', name: '赛博朋克', icon: '🤖', preview: 'https://images.unsplash.com/photo-1494790108755-2616c9c0b8d3?w=100&h=100&fit=crop' },
-    { id: 'clay', name: '黏土风', icon: '🏺', preview: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop' }
+    { id: 'anime', name: '二次元', icon: '🎭', preview: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=100&h=100&fit=crop&auto=format' },
+    { id: 'cartoon', name: 'Q版卡通', icon: '🎨', preview: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&auto=format' },
+    { id: 'cyberpunk', name: '赛博朋克', icon: '🤖', preview: 'https://images.unsplash.com/photo-1494790108755-2616c9c0b8d3?w=100&h=100&fit=crop&auto=format' },
+    { id: 'clay', name: '黏土风', icon: '🏺', preview: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&auto=format' }
   ];
 
   const interactionModes = [
@@ -161,12 +161,21 @@ const VirtualCompanion: React.FC = () => {
                   }`}
                 >
                   <div className="text-center">
-                    <img
-                      src={style.preview}
-                      alt={style.name}
-                      className="w-16 h-16 mx-auto mb-3 rounded-full object-cover"
-                    />
-                    <div className="text-2xl mb-2">{style.icon}</div>
+                    <div className="relative w-16 h-16 mx-auto mb-3 rounded-full overflow-hidden bg-gray-100">
+                      <img
+                        src={style.preview}
+                        alt={style.name}
+                        className="w-full h-full object-cover transition-transform hover:scale-110"
+                        onError={(e) => {
+                          const target = e.target as HTMLImageElement;
+                          target.style.display = 'none';
+                          const parent = target.parentElement;
+                          if (parent) {
+                            parent.innerHTML = `<div class="w-full h-full bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center text-2xl">${style.icon}</div>`;
+                          }
+                        }}
+                      />
+                    </div>
                     <div className="font-medium text-gray-800">{style.name}</div>
                   </div>
                 </div>
